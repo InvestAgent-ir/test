@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Lalezar", "Vazirmatn", serif;
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink-950: #060a13;
+  --color-ink-900: #0a101d;
+  --color-ink-850: #0d1524;
+  --color-ink-800: #111b2e;
+  --color-ink-700: #1a2740;
+  --color-paper: #ece7db;
+
+  --color-gold-200: #f7dda3;
+  --color-gold-300: #f2cd7a;
+  --color-gold-400: #e8b64c;
+  --color-gold-500: #d9a332;
+
+  --color-up: #35d492;
+  --color-down: #f65f7c;
+  --color-forex: #56c8b4;
+  --color-metal: #9fb3d9;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink-950);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(232, 182, 76, 0.35);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a101d;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a2740;
+  border-radius: 8px;
+  border: 2px solid #0a101d;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d9a332;
+}
+
+/* ---------- keyframes ---------- */
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes flash-up-kf {
+  0% {
+    background-color: rgba(53, 212, 146, 0.26);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes flash-down-kf {
+  0% {
+    background-color: rgba(246, 95, 124, 0.26);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes blink-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes spin-360 {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ping-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(53, 212, 146, 0.55);
+  }
+  75% {
+    box-shadow: 0 0 0 8px rgba(53, 212, 146, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(53, 212, 146, 0);
+  }
+}
+
+/* ---------- signature classes ---------- */
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+}
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.mount-anim {
+  animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.reveal {
+  opacity: 0;
+}
+.reveal.in {
+  animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.flash-up {
+  animation: flash-up-kf 1.15s ease-out both;
+}
+.flash-down {
+  animation: flash-down-kf 1.15s ease-out both;
+}
+
+.spark-draw {
+  stroke-dasharray: 1;
+  animation: draw-line 1.5s ease-out both;
+}
+
+.glow-orb {
+  animation: breathe 10s ease-in-out infinite;
+}
+
+.live-dot {
+  animation: blink-dot 1.6s ease-in-out infinite;
+}
+.live-dot-ping {
+  animation: ping-ring 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.spinning {
+  animation: spin-360 0.9s linear infinite;
+}
+
+.modal-pop {
+  animation: pop-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.grid-lines {
+  background-image: linear-gradient(to left, rgba(232, 182, 76, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 182, 76, 0.055) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 78%);
+}
+
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.045;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ticker-track {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1;
+  }
+}
